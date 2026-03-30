@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Банкет Люкс — галерея роскошных банкетов. Просматривайте, добавляйте и делитесь фотографиями незабываемых мероприятий.">
+    <title>Банкет Люкс — Галерея банкетов</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ====== НАВИГАЦИЯ ====== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <span class="logo-icon">✦</span>
+                <span class="logo-text">Банкет Люкс</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Главная</a></li>
+                <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                <li><a href="#upload" class="nav-link">Добавить фото</a></li>
+                <li><a href="#about" class="nav-link">О нас</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====== HERO СЕКЦИЯ ====== -->
+    <section class="hero" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="hero-content">
+            <span class="hero-badge">✦ Изысканные мероприятия</span>
+            <h1 class="hero-title">Незабываемые <br><span class="highlight">Банкеты</span></h1>
+            <p class="hero-subtitle">Погрузитесь в мир роскоши и элегантности. Наша галерея хранит лучшие моменты изысканных мероприятий и торжеств.</p>
+            <div class="hero-buttons">
+                <a href="#gallery" class="btn btn-primary">
+                    <span>Смотреть галерею</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <a href="#upload" class="btn btn-secondary">Добавить фото</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="statPhotos">0</span>
+                    <span class="stat-label">Фотографий</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Воспоминаний</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">❤</span>
+                    <span class="stat-label">С любовью</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <span>Листайте вниз</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ====== ГАЛЕРЕЯ ====== -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Коллекция</span>
+                <h2 class="section-title">Галерея банкетов</h2>
+                <p class="section-description">Каждая фотография — это запечатлённый момент радости и торжества</p>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="gallery-filters" id="galleryFilters">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="banquet">Банкеты</button>
+                <button class="filter-btn" data-filter="wedding">Свадьбы</button>
+                <button class="filter-btn" data-filter="corporate">Корпоративы</button>
+                <button class="filter-btn" data-filter="birthday">Дни рождения</button>
+            </div>
+
+            <!-- Сетка галереи -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Фотографии добавляются динамически через JS -->
+            </div>
+
+            <!-- Пустое состояние -->
+            <div class="gallery-empty" id="galleryEmpty" style="display: none;">
+                <div class="empty-icon">📷</div>
+                <h3>Галерея пуста</h3>
+                <p>Добавьте первую фотографию, чтобы начать коллекцию!</p>
+                <a href="#upload" class="btn btn-primary">Добавить фото</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== СЕКЦИЯ ЗАГРУЗКИ ====== -->
+    <section class="upload-section" id="upload">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Загрузка</span>
+                <h2 class="section-title">Добавить фотографию</h2>
+                <p class="section-description">Поделитесь лучшими моментами вашего мероприятия</p>
+            </div>
+
+            <div class="upload-card">
+                <form class="upload-form" id="uploadForm">
+                    <!-- Область drag & drop -->
+                    <div class="upload-dropzone" id="uploadDropzone">
+                        <div class="dropzone-content">
+                            <div class="dropzone-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <p class="dropzone-text">Перетащите изображение сюда</p>
+                            <span class="dropzone-or">или</span>
+                            <label class="btn btn-outline" for="fileInput">
+                                Выберите файл
+                            </label>
+                            <input type="file" id="fileInput" accept="image/*" hidden>
+                            <p class="dropzone-hint">PNG, JPG, WEBP — до 10 МБ</p>
+                        </div>
+                        <!-- Превью -->
+                        <div class="dropzone-preview" id="dropzonePreview" style="display: none;">
+                            <img id="previewImage" src="" alt="Превью">
+                            <button type="button" class="preview-remove" id="previewRemove" title="Удалить">✕</button>
+                        </div>
+                    </div>
+
+                    <!-- Поля формы -->
+                    <div class="form-fields">
+                        <div class="form-group">
+                            <label for="photoTitle">Название</label>
+                            <input type="text" id="photoTitle" placeholder="Например: Свадебный банкет Ивановых" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="photoCategory">Категория</label>
+                            <select id="photoCategory" required>
+                                <option value="">Выберите категорию</option>
+                                <option value="banquet">Банкет</option>
+                                <option value="wedding">Свадьба</option>
+                                <option value="corporate">Корпоратив</option>
+                                <option value="birthday">День рождения</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="photoDescription">Описание</label>
+                            <textarea id="photoDescription" placeholder="Расскажите о мероприятии..." rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <span>Загрузить фотографию</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== О НАС ====== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-badge">О проекте</span>
+                    <h2 class="section-title">Банкет Люкс</h2>
+                    <p class="about-text">
+                        Мы создали эту галерею, чтобы каждый мог сохранить и поделиться лучшими моментами своих торжеств. 
+                        Банкеты, свадьбы, корпоративные мероприятия и дни рождения — каждое событие заслуживает быть запечатлённым.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon">🎯</div>
+                            <div>
+                                <h4>Удобная галерея</h4>
+                                <p>Красивое отображение фотографий с фильтрацией по категориям</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">📸</div>
+                            <div>
+                                <h4>Простая загрузка</h4>
+                                <p>Перетащите файл или выберите из проводника — это займёт секунды</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">💾</div>
+                            <div>
+                                <h4>Надёжное хранение</h4>
+                                <p>Все фотографии хранятся локально в вашем браузере</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="floating-cards">
+                        <div class="floating-card card-1">✦</div>
+                        <div class="floating-card card-2">📷</div>
+                        <div class="floating-card card-3">🎉</div>
+                        <div class="floating-card card-4">💐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="logo-icon">✦</span>
+                    <span class="logo-text">Банкет Люкс</span>
+                </div>
+                <p class="footer-text">Создано с ❤ для незабываемых мероприятий</p>
+                <p class="footer-copyright">© 2026 Банкет Люкс. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== LIGHTBOX (МОДАЛЬНОЕ ОКНО) ====== -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-container">
+            <button class="lightbox-close" id="lightboxClose" title="Закрыть">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" title="Предыдущее">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"/>
+                </svg>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" title="Следующее">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"/>
+                </svg>
+            </button>
+            <div class="lightbox-content">
+                <img id="lightboxImage" src="" alt="">
+                <div class="lightbox-info">
+                    <h3 id="lightboxTitle"></h3>
+                    <p id="lightboxDescription"></p>
+                    <span class="lightbox-category" id="lightboxCategory"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====== УВЕДОМЛЕНИЕ (TOAST) ====== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
